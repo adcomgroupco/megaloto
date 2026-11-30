@@ -112,6 +112,12 @@ ul.rules li+li{margin-top:4px}
 .hb-none{font-size:11px;color:var(--muted);text-align:center;padding:10px 0}
 .hf{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--soft)}
 .hs{font-size:11px;color:var(--soft);text-align:center;line-height:1.5}
+.hr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--soft);border-top:1px dashed var(--line);padding-top:5px}
+.hr b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.hr .k{white-space:nowrap}
+.hr.goal .k::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:5px}
+.hr.prev .k::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#B8B8B8;margin-right:5px}
+.ctx{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--soft)}
+.ctx b{color:var(--ink)}
 .hd{font-weight:600;font-size:12.5px}.hd.g{color:var(--ok)}.hd.b{color:var(--bad)}
 .spark{position:relative;height:70px;margin-top:auto}
 @media (max-width:900px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -135,6 +141,7 @@ ul.rules li+li{margin-top:4px}
 <nav class="toc"><a href="seguimiento-cpa.html" style="background:var(--ink);color:var(--accent);border-color:var(--ink)">Seguimiento CPA diario ↗</a><a href="#resumen">Resumen</a><a href="#lectura">Lectura</a><a href="#diario">Día a día</a><a href="#medios">Medios</a><a href="#etapas">Etapas</a><a href="#campanas">Campañas</a><a href="#anuncios">Anuncios</a><a href="#mensual">Mes a mes</a><a href="#semanas">Semanas</a><a href="#eventos">Cambios</a></nav>
 <div id="estado"></div>
 
+<div class="ctx" id="ctx"></div>
 <div class="hero" id="hero"></div>
 <p class="note" id="nota-hero"></p>
 
@@ -319,14 +326,16 @@ function render(){
   const cpa = div(TC.inv, TC.jug), cpaP = div(TP.inv, TP.jug);
   const api = apiCamps(m), apiT = api.reduce((t, x) => (t.imp += x.imp, t.alc += x.alc, t.clk += x.clk, t.inv += x.inv, t), {imp:0, alc:0, clk:0, inv:0});
   const apiP = apiCamps(R.pm).reduce((t, x) => (t.imp += x.imp, t.inv += x.inv, t), {imp:0, inv:0});
+  const FG = FLOW[m], gCpa = FG ? div(flowObj(FG, 'inv'), flowObj(FG, 'jug')) : GOAL;
+  const PV = `${MESL[+R.pm.slice(5)]} ${fD(pa)} – ${fD(pb)}`;
   const kp = (c, v, l, s) => `<div class="kpi ${c}"><div class="val">${v}</div><div class="lbl">${l}</div><div class="sub">${s}</div></div>`;
   $('kpis').innerHTML = [
-    kp('', fU(TC.inv,0), 'Inversión', `${delta(TC.inv, TP.inv)} vs ${fU(TP.inv,0)}`),
-    kp('', fN(TC.jug), 'Jugadas CRM', `${delta(TC.jug, TP.jug, 'up')} vs ${fN(TP.jug)}`),
-    kp(cls(cpa, GOAL), fU(cpa), 'CPA real', `${delta(cpa, cpaP, 'down')} vs ${fU(cpaP)} · objetivo ${fU(GOAL)}`),
+    kp('', fU(TC.inv,0), 'Inversión', `${delta(TC.inv, TP.inv)} · ${PV}: ${fU(TP.inv,0)}`),
+    kp('', fN(TC.jug), 'Jugadas CRM', `${delta(TC.jug, TP.jug, 'up')} · ${PV}: ${fN(TP.jug)}`),
+    kp(cls(cpa, gCpa), fU(cpa), 'CPA real', `${delta(cpa, cpaP, 'down')} · ${PV}: ${fU(cpaP)} · objetivo ${fU(gCpa)}`),
     kp('', fG(TC.imp), 'Venta de pauta', `${delta(TC.imp, TP.imp, 'up')} · ticket ${fG(div(TC.imp, TC.jug))}`),
-    kp('', fN(TC.jug / R.nDias), 'Jugadas por día', `antes ${fN(TP.jug / (Math.round((Date.parse(pb)-Date.parse(pa))/864e5)+1))} por día`),
-    kp('', fU(TC.inv / R.nDias, 0), 'Inversión por día', `antes ${fU(TP.inv / (Math.round((Date.parse(pb)-Date.parse(pa))/864e5)+1), 0)} por día`),
+    kp('', fN(TC.jug / R.nDias), 'Jugadas por día', `${PV}: ${fN(TP.jug / (Math.round((Date.parse(pb)-Date.parse(pa))/864e5)+1))} por día`),
+    kp('', fU(TC.inv / R.nDias, 0), 'Inversión por día', `${PV}: ${fU(TP.inv / (Math.round((Date.parse(pb)-Date.parse(pa))/864e5)+1), 0)} por día`),
   ].join('');
   $('kpis2').innerHTML = [
     kp('', fU(div(MC.inv, MC.pc)), 'CPA plataforma Meta', `${fN(MC.pc)} compras píxel · CPA real Meta ${fU(div(MC.inv, MC.jug))}`),
@@ -368,21 +377,30 @@ function renderHero(R, C, P, TC, TP){
     return `<div class="hb-pct ${k}">${fP(p,1)}</div><div class="hb"><i class="${k}" style="width:${Math.min(p,1)*100}%"></i><em style="left:${pm*100}%" title="${fP(pm)} del mes"></em></div>` };
   const dAbs = (a, b, money, goodUp) => { if(!isFinite(a) || !isFinite(b)) return ''; const d = a - b, up = d > 0, good = goodUp ? up : !up;
     return `<span class="hd ${Math.abs(d) < 1e-9 ? '' : good ? 'g' : 'b'}">${up ? '▲' : '▼'} ${money ? fU(Math.abs(d)) : fN(Math.abs(d))}</span>` };
+  const PL = `${fD(R.pa)} – ${fD(R.pb)}`, MA = MESL[+R.m.slice(5)], MP = MESL[+R.pm.slice(5)];
+  const rowP = (v, txt, d) => `<div class="hr prev"><span class="k">${MP[0].toUpperCase() + MP.slice(1)} (${PL})</span><span>${d || ''} <b>${txt}</b></span></div>`;
+  const rowG = (v, txt) => `<div class="hr goal"><span class="k">Objetivo ${MA}</span><b>${isFinite(v) ? txt : 'sin objetivo'}</b></div>`;
+  $('ctx').innerHTML = `<span>Período: <b>${fD(R.a)} – ${fD(R.b)}</b>${R.parcial ? ` (${R.nDias} de ${R.mesDias} días)` : ''}</span>
+    <span>● Comparación: <b>${MP} ${PL}</b> (${$('comp').value === 'full' ? 'mes anterior completo' : 'mismos días del mes anterior'})</span>
+    <span>■ Objetivo: <b>${F ? `flow de ${MA}` : 'sin flow cargado'}</b>${F ? ` · ${fU(oInv,0)}${isFinite(oJug) ? ` · ${fN(oJug)} jugadas de pauta · CPA ${fU(oCpa)}` : ''}` : ''}</span>`;
   $('hero').innerHTML = `
     <div class="hc"><div class="ht">Inversión total</div><div class="hv">${fU(TC.inv)}</div>${bar(TC.inv, oInv)}
-      <div class="hf"><span>cierre al ritmo actual ${fU(TC.inv / R.nDias * R.mesDias, 0)}</span><span>${isFinite(oInv) ? fU(oInv, 0) : ''}</span></div></div>
+      <div class="hf"><span>cierre al ritmo actual ${fU(TC.inv / R.nDias * R.mesDias, 0)}</span></div>
+      ${rowG(oInv, fU(oInv, 0))}${rowP(TP.inv, fU(TP.inv, 0), dAbs(TC.inv, TP.inv, true, true))}</div>
     <div class="hc"><div class="ht">Jugadas pauta</div><div class="hv">${fN(TC.jug)}</div>${bar(TC.jug, oJug)}
-      <div class="hf"><span>cierre al ritmo actual ${fN(TC.jug / R.nDias * R.mesDias)}</span><span>${isFinite(oJug) ? fN(oJug) : ''}</span></div></div>
+      <div class="hf"><span>cierre al ritmo actual ${fN(TC.jug / R.nDias * R.mesDias)}</span></div>
+      ${rowG(oJug, fN(oJug))}${rowP(TP.jug, fN(TP.jug), dAbs(TC.jug, TP.jug, false, true))}</div>
     <div class="hstack">
-      <div class="hc sm ${cls(cpa, oCpa)}"><div class="hl">CPA general</div><div class="hv">${fU(cpa)}</div><div class="hs">${dAbs(cpa, cpaP, true)} <span>vs ${fU(cpaP)} · objetivo ${fU(oCpa)}</span></div></div>
-      <div class="hc sm ${cls(cc, oConv)}"><div class="hl">CPA conversión</div><div class="hv">${fU(cc)}</div><div class="hs">${dAbs(cc, ccP, true)} <span>vs ${fU(ccP)} · objetivo ${fU(oConv)}</span></div></div>
+      <div class="hc sm ${cls(cpa, oCpa)}"><div class="hl">CPA general</div><div class="hv">${fU(cpa)}</div>${rowG(oCpa, fU(oCpa))}${rowP(cpaP, fU(cpaP), dAbs(cpa, cpaP, true))}</div>
+      <div class="hc sm ${cls(cc, oConv)}"><div class="hl">CPA conversión</div><div class="hv">${fU(cc)}</div>${rowG(oConv, fU(oConv))}${rowP(ccP, fU(ccP), dAbs(cc, ccP, true))}</div>
     </div>
-    <div class="hc"><div class="ht">Jugadas totales</div><div class="hv">${fN(JT)}</div><div class="hs">${dAbs(JT, JTP, false, true)} <span>vs ${fN(JTP)} · pauta = ${fP(div(TC.jug, JT), 1)} del total</span></div>
+    <div class="hc"><div class="ht">Jugadas totales</div><div class="hv">${fN(JT)}</div><div class="hs">todo el CRM · pauta = ${fP(div(TC.jug, JT), 1)} del total</div>
+      <div class="hr goal"><span class="k">Objetivo ${MA}</span><b>no aplica (no es pauta)</b></div>${rowP(JTP, fN(JTP), dAbs(JT, JTP, false, true))}
       <div class="spark"><canvas id="cSpark" aria-label="Jugadas totales por día"></canvas></div></div>`;
   const ds = days(R.a, R.b), v = ds.map(d => D.crm_total?.[d]?.[0] || 0);
   mk('cSpark', {type:'line', data:{labels:ds.map(fD), datasets:[{data:v, borderColor:'#3E8A44', backgroundColor:'rgba(62,138,68,.12)', fill:true, pointRadius:0, borderWidth:2, tension:.15}]},
     options:{maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c => `${fN(c.raw)} jugadas`}}}, scales:{x:{display:false}, y:{display:false, beginAtZero:true}}}});
-  $('nota-hero').innerHTML = F ? `Objetivos de «${F.fuente}»${$('medio').value || $('etapaF').value ? ', solo las líneas del medio y la etapa filtrados' : ''}: presupuesto de campañas ${fU(oInv,0)}${isFinite(oJug) ? `, ${fN(oJug)} compras (jugadas de pauta) y CPA ${fU(oCpa)}` : ''}${isFinite(oConv) ? `; CPA de conversión ${fU(oConv)}` : ''}. La línea negra de cada barra marca el ${fP(pm)} del mes transcurrido: verde = al ritmo o por encima, rojo = por debajo. Las variaciones comparan con ${fD(R.pa)} – ${fD(R.pb)}. Jugadas totales = todo el CRM (pauta, orgánico, tradicional, SMS, WhatsApp…), sin filtros.`
+  $('nota-hero').innerHTML = F ? `Objetivos de «${F.fuente}»${$('medio').value || $('etapaF').value ? ', solo las líneas del medio y la etapa filtrados' : ''}: presupuesto de campañas ${fU(oInv,0)}${isFinite(oJug) ? `, ${fN(oJug)} compras (jugadas de pauta) y CPA ${fU(oCpa)}` : ''}${isFinite(oConv) ? `; CPA de conversión ${fU(oConv)}` : ''}. La línea negra de cada barra marca el ${fP(pm)} del mes transcurrido: verde = al ritmo o por encima, rojo = por debajo. Las variaciones (▲▼) comparan con ${MESL[+R.pm.slice(5)]} ${fD(R.pa)} – ${fD(R.pb)}, el mismo tramo de días del mes anterior. Jugadas totales = todo el CRM (pauta, orgánico, tradicional, SMS, WhatsApp…), sin filtros.`
     : 'Este mes no tiene objetivos cargados del flow.';
 }
 
