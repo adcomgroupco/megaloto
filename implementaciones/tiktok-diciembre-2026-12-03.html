@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok diciembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* ADCOM client template, shared by the RIS hub pages. Black rounded header, yellow accent, white cards on light gray. Light only, like the other client reports. */
+:root {
+  --bg: #F5F5F5; --card: #FFFFFF; --ink: #141414; --muted: #63635E; --line: #E6E6E1; --panel: #F7F7F5;
+  --accent: #FFC000; --accent-soft: #FFF5D1; --head: #141414; --head-ink: #FFFFFF;
+  --f: "Poppins", "Segoe UI", Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); margin: 0; }
+body { color: var(--ink); font-family: var(--f); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
+p, ul, ol { margin: 0; }
+a { color: inherit; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* Header */
+.top { background: var(--head); color: var(--head-ink); border-radius: 20px; padding: clamp(24px, 4vw, 44px); display: grid; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .16em; font-size: 13px; }
+.brand i { width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+.brand .sep { color: #8A8A85; font-weight: 400; letter-spacing: 0; }
+.top h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 700; }
+.top h1 span { color: var(--accent); }
+.top p { max-width: 62ch; color: #D6D6D2; font-size: 16px; }
+.back { color: #D6D6D2; font-size: 13px; text-decoration: none; justify-self: start; }
+.back:hover, .back:focus-visible { color: var(--accent); }
+
+/* Sections */
+.section { display: grid; gap: 16px; }
+.section-head { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 3px solid var(--accent); }
+.section-head h2 { font-size: clamp(21px, 3vw, 26px); }
+
+/* Link cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.card { background: var(--card); border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start;
+  border: 1px solid var(--line); border-bottom: 4px solid var(--accent); text-decoration: none; color: var(--ink); }
+a.card:hover, a.card:focus-visible { background: var(--accent-soft); outline: none; }
+.card h3 { font-size: 19px; }
+.card p { font-size: 14px; color: var(--muted); }
+.card .go { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.card.soon { border-bottom-color: var(--line); border-style: dashed; border-bottom-style: dashed; background: transparent; }
+.tag { justify-self: start; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--accent); color: var(--ink); border-radius: 99px; padding: 2px 10px; }
+.tag.off { background: var(--line); color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+.facts li { background: var(--panel); border-radius: 99px; padding: 2px 10px; font-size: 12px; }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; padding: 10px 18px; font-weight: 600; font-size: 14px;
+  text-decoration: none; background: var(--accent); color: var(--ink); border: 2px solid var(--accent); }
+.btn:hover, .btn:focus-visible { background: var(--head); color: var(--accent); border-color: var(--head); outline: none; }
+.btn.ghost { background: transparent; color: var(--head-ink); border-color: #5A5A56; }
+.btn.ghost:hover, .btn.ghost:focus-visible { border-color: var(--accent); color: var(--accent); background: transparent; }
+.btn.off { background: transparent; color: var(--muted); border: 2px dashed #8A8A85; cursor: not-allowed; }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.kpi { background: var(--card); border-radius: 16px; padding: 20px; display: grid; gap: 4px; border: 1px solid var(--line); }
+.kpi b { font-size: clamp(26px, 3.4vw, 32px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi b::after { content: ""; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--accent); margin-top: 10px; }
+.kpi span { font-size: 13px; color: var(--muted); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; background: var(--card); border-radius: 16px; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 640px; }
+th, td { padding: 11px 14px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+tbody tr + tr td { border-top: 1px solid var(--line); }
+tr.hi td { background: var(--accent-soft); }
+tfoot td { font-weight: 700; border-top: 2px solid var(--ink); }
+
+.note { font-size: 13px; color: var(--muted); max-width: 72ch; }
+.panel { background: var(--card); border-radius: 16px; padding: clamp(18px, 3vw, 26px); border: 1px solid var(--line); display: grid; gap: 10px; }
+footer { font-size: 12px; color: var(--muted); }
+
+.tag.bad{background:#FBE3E0;color:#B3261E}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.list{display:grid;gap:16px}
+.card.ad{padding:0;overflow:hidden;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0}
+.media{background:var(--panel);padding:14px;display:grid;align-items:start}
+.media figure{margin:0;display:grid;gap:6px}
+.media img{display:block;width:100%;height:auto;border-radius:10px}
+.pair{grid-template-columns:1fr 56%;gap:10px}
+.pair figure:first-child{align-self:center}
+.single figure{justify-items:center}
+.single img{width:auto;max-width:100%;max-height:480px}
+.vid figure{position:relative}
+.vid figure::after{content:"▶";position:absolute;top:calc(50% - 40px);left:calc(50% - 26px);width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-size:18px}
+figcaption{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.meta{padding:22px;display:grid;gap:14px;align-content:start;min-width:0}
+.adhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.adhead>div{min-width:0;display:grid;gap:4px}
+.copy{font-size:14px;background:var(--panel);border-radius:12px;padding:14px 16px;border-left:4px solid var(--accent)}
+.fix{font-size:13px;background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;overflow:hidden}
+.cfg>div{padding:16px 18px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0;display:grid;gap:4px}
+.cfg>div:nth-child(3n){border-right:0}
+.cfg .wide{grid-column:1/-1;border-right:0;border-bottom:0}
+.cfg .v{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.alert{background:var(--accent);color:var(--ink);border-radius:12px;padding:12px 16px;font-size:14px;justify-self:start}
+@media (max-width:760px){.card.ad{grid-template-columns:1fr}.cfg{grid-template-columns:1fr}.cfg>div{border-right:0}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html" style="color:var(--muted);font-size:13px;text-decoration:none">← Portal Mega Loto</a>
+<header class="top"><div class="brand"><i></i>ADCOM <span class="sep">×</span> MEGA LOTO</div><h1>TikTok · <span>diciembre 2026</span></h1><p>Reactivación de TikTok con la recarga de diciembre (US$4.200, pago confirmado el 03/12). Según el flow, TikTok queda en awareness (video views) y consideración (tráfico), sin campaña de conversión.</p></header>
+<section class="section"><div class="section-head"><div class="eyebrow">Resumen</div><h2>Implementación</h2></div><div class="kpis"><div class="kpi"><b>US$1.500</b><span>Video views</span></div><div class="kpi"><b>US$2.280</b><span>Consideración</span></div><div class="kpi"><b>US$420</b><span>Reserva 10 %</span></div><div class="kpi"><b>03/12 – 31/12</b><span>Vigencia</span></div></div></section>
+<section class="section"><div class="section-head"><div class="eyebrow">Configuración</div><h2>Ficha técnica</h2></div><div class="card cfg"><div class="wide"><span class="eyebrow">Video views</span><span class="v">tt_vv_intereses-loteria-casino-juegos_paraguay · COP 181.034/día (US$51.72) × 29 días = US$1.500 · fin 31/12 23:59 (Asunción)</span></div><div class="wide"><span class="eyebrow">Consideración (tráfico)</span><span class="v">cons-tiktok · presupuesto total COP 22.015.000 = lo ya gastado (COP 14.035.000) + US$2.280 · fin 31/12 23:59</span></div><div class="wide"><span class="eyebrow">Conversión</span><span class="v">No se reactiva: en diciembre TikTok queda en awareness y consideración.</span></div><div class="wide"><span class="eyebrow">Anuncios</span><span class="v">Video views: vv_michelin-pozo_06-11 y vv_maria-generico_06-11 · Consideración: video_branding_ariae_14-09 y video_branding_michelin_v2_14-09</span></div><div class=""><span class="eyebrow">TRM</span><span class="v">3.500 COP por USD</span></div><div class=""><span class="eyebrow">Reserva</span><span class="v">10 % (US$420) sin asignar</span></div></div></section>
+
+<footer>ADCOM · Cambios aplicados por la API de TikTok el 03/12/2026. Pendiente: videos de diciembre para TikTok (los activos son de septiembre y noviembre).</footer></div>
+</body>
+</html>
